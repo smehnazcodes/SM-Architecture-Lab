@@ -1,0 +1,160 @@
+{
+  "yosys": "Yosys 0.72+30 (git sha1 dd2fec0f2, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-207-gb6726e72)",
+  "target": "iCE40 HX8K CT256",
+  "constraint_mhz": 25,
+  "seeds": [
+    7,
+    19,
+    43
+  ],
+  "source_sha256": {
+    "rtl/common/cells/and_gate.sv": "ea851a965fdb4e9958d6d8695aebdb3ca5b0f69a69b51d7a83466b5fc336b013",
+    "rtl/common/cells/d_flip_flop.sv": "dd4343e061c21e0f96adcf868f44e2a4bb8737c521eabc013ab0d1ab5ac03681",
+    "rtl/common/cells/full_adder.sv": "1cda03ab0b0c57b9c0186f4a0050f53532f9883c505f64d4743ab256e36d89c3",
+    "rtl/common/cells/half_adder.sv": "f0236048548d1cd4ab056cf0a8185995e24fd9abd4f9d88ec40365f63f2699e4",
+    "rtl/common/cells/mux2.sv": "030b903e6cef8a6ab8fb9b3416438881b1b69d637fc322db8f79a6977316d287",
+    "rtl/common/cells/nand_gate.sv": "800057167a0ddb3f256bc93d17f0b558ce35d1c421499d8e6bcad233216ae3ef",
+    "rtl/common/cells/not_gate.sv": "6921ff1b20bdbfd5388ac3d3e6096054b55ea0d4a35dc5b4b31b08e34624ae89",
+    "rtl/common/cells/or_gate.sv": "7e094fc01f4d4b4377b5630656723a2cc3cb5e94f9efd08bf57540789c19d096",
+    "rtl/common/cells/xor_gate.sv": "449fd49a9cc4cffd108e28fea41d4994b7a2784adf5610202693d842ec7a219a",
+    "rtl/common/sm_add_sub.sv": "6b743e5e64c704315f41830f6ecf04d88f285e76717bc06e6310322edc546eb5",
+    "rtl/common/sm_alu.sv": "fb6ef53741d60786b6d0eddb276f349be15319b4ceed5aba47b9526c8aaff781",
+    "rtl/common/sm_mux.sv": "26285f41973a62050209abe43862e1f5da3e7279dfecabbe5e3685f7bd3f994e",
+    "rtl/common/sm_register.sv": "e158ea86d8f9834905b7f0d592813efcc5638cb780d5d5ce17e4c48b2a5eacfe",
+    "rtl/common/sm_ripple_adder.sv": "dd0a66421fec369a211f3fc518a8d2f174dcfd847b70ffc121df2fe501a6c902",
+    "synthesis/scripts/width_datapath.sv": "8e976ae7e12f8e32b3c21865aaea1788525d8ea2138b2dea64cf3e960df08a86",
+    "synthesis/scripts/run_width_study.py": "cff13e303a27925eb7ecb6913166c52e3dfaab94d47e4ec4473f5729005c318e"
+  },
+  "hash_format": "SHA-256 of UTF-8 source text with LF newlines",
+  "widths": [
+    {
+      "width": 8,
+      "lut4": 63,
+      "flip_flops": 29,
+      "carry_cells": 0,
+      "routes": [
+        {
+          "seed": 7,
+          "fmax_mhz": 122.72950744628906,
+          "period_ns": 8.14799978267359,
+          "logic_cells": 92,
+          "critical_start": "dut.arithmetic.operand_stage[1].select_b.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_DFFLC"
+        },
+        {
+          "seed": 19,
+          "fmax_mhz": 122.72950744628906,
+          "period_ns": 8.14799978267359,
+          "logic_cells": 92,
+          "critical_start": "dut.arithmetic.operand_stage[1].select_b.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_DFFLC"
+        },
+        {
+          "seed": 43,
+          "fmax_mhz": 122.72950744628906,
+          "period_ns": 8.14799978267359,
+          "logic_cells": 92,
+          "critical_start": "dut.arithmetic.operand_stage[1].select_b.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_DFFLC"
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "lut4": 123,
+      "flip_flops": 53,
+      "carry_cells": 0,
+      "routes": [
+        {
+          "seed": 7,
+          "fmax_mhz": 78.97023010253906,
+          "period_ns": 12.662999698766837,
+          "logic_cells": 176,
+          "critical_start": "dut.arithmetic.operand_stage[1].select_b.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_1_DFFLC"
+        },
+        {
+          "seed": 19,
+          "fmax_mhz": 78.97023010253906,
+          "period_ns": 12.662999698766837,
+          "logic_cells": 176,
+          "critical_start": "dut.arithmetic.operand_stage[1].select_b.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_1_DFFLC"
+        },
+        {
+          "seed": 43,
+          "fmax_mhz": 78.97023010253906,
+          "period_ns": 12.662999698766837,
+          "logic_cells": 176,
+          "critical_start": "dut.arithmetic.operand_stage[1].select_b.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_1_DFFLC"
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "lut4": 265,
+      "flip_flops": 101,
+      "carry_cells": 0,
+      "routes": [
+        {
+          "seed": 7,
+          "fmax_mhz": 43.224552154541016,
+          "period_ns": 23.134999673905092,
+          "logic_cells": 366,
+          "critical_start": "dut.arithmetic.adder.bit_stage[0].add_bit.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_DFFLC"
+        },
+        {
+          "seed": 19,
+          "fmax_mhz": 43.32943344116211,
+          "period_ns": 23.079000129505957,
+          "logic_cells": 366,
+          "critical_start": "dut.arithmetic.adder.bit_stage[0].add_bit.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_DFFLC"
+        },
+        {
+          "seed": 43,
+          "fmax_mhz": 44.545413970947266,
+          "period_ns": 22.449000039649533,
+          "logic_cells": 366,
+          "critical_start": "dut.arithmetic.adder.bit_stage[0].add_bit.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_DFFLC"
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "lut4": 533,
+      "flip_flops": 197,
+      "carry_cells": 0,
+      "routes": [
+        {
+          "seed": 7,
+          "fmax_mhz": 23.00066566467285,
+          "period_ns": 43.477002560665824,
+          "logic_cells": 730,
+          "critical_start": "dut.arithmetic.operand_stage[1].select_b.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_DFFLC"
+        },
+        {
+          "seed": 19,
+          "fmax_mhz": 23.825407028198242,
+          "period_ns": 41.97200068046953,
+          "logic_cells": 730,
+          "critical_start": "dut.arithmetic.adder.bit_stage[0].add_bit.a_SB_DFF_Q_DFFLC",
+          "critical_end": "zero_SB_DFF_Q_D_SB_LUT4_O_LC"
+        },
+        {
+          "seed": 43,
+          "fmax_mhz": 23.168527603149414,
+          "period_ns": 43.16200050037124,
+          "logic_cells": 730,
+          "critical_start": "dut.arithmetic.operand_stage[1].select_b.a_SB_DFF_Q_DFFLC",
+          "critical_end": "result_SB_DFF_Q_DFFLC"
+        }
+      ]
+    }
+  ]
+}

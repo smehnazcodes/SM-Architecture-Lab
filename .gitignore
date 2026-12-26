@@ -1,0 +1,12 @@
+# Disposable baseline checkout and generated experiments
+/baselines/
+/build/
+/out/
+/.cache/
+__pycache__/
+*.py[cod]
+.venv/
+*.vvp
+*.vcd
+*.fst
+*.wlf

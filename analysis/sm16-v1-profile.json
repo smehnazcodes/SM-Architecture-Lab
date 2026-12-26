@@ -1,0 +1,48 @@
+{
+  "baseline_lock_sha256": "c90a8d38e804acafe3261b0583aea947ddd30b6ffb59106097351b0b590c31f8",
+  "python": "3.13.15",
+  "profiles": [
+    {
+      "workload": "addition",
+      "image_sha256": "3b527ae27f10ee902d33cc094d6114f02440732348846338fb3198674dd69b86",
+      "bytes": 12,
+      "cycles": 20,
+      "retired": 4,
+      "cycles_per_instruction": 5.0,
+      "reads": 6,
+      "writes": 0,
+      "final_a": 0,
+      "final_b": 1,
+      "final_z": 1,
+      "final_c": 1
+    },
+    {
+      "workload": "countdown",
+      "image_sha256": "0a122b623cbf10a5dcfe438b57f264cf4922b80cd0d8eae14e68cf1bbfc8e0b3",
+      "bytes": 20,
+      "cycles": 4122,
+      "retired": 773,
+      "cycles_per_instruction": 5.332470892626132,
+      "reads": 1288,
+      "writes": 0,
+      "final_a": 0,
+      "final_b": 1,
+      "final_z": 1,
+      "final_c": 1
+    },
+    {
+      "workload": "memory_round_trip",
+      "image_sha256": "a39d96841bacbf0e3cbd600ea89be8514d6d748b343a673e88de095a98be6f36",
+      "bytes": 18,
+      "cycles": 32,
+      "retired": 5,
+      "cycles_per_instruction": 6.4,
+      "reads": 10,
+      "writes": 1,
+      "final_a": 48879,
+      "final_b": 0,
+      "final_z": 0,
+      "final_c": 0
+    }
+  ]
+}

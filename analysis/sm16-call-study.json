@@ -1,0 +1,129 @@
+{
+  "stack_lock_sha256": "de53eb0738ede90df7ff67f5f21214ea9bd4fd9e437d7d4023353f980e5d4d54",
+  "stack_baseline_tree": "c3eaa660fe68a1a5520f94c0bc969123610bac23",
+  "candidate_changed_source_sha256": {
+    "rtl/architectures/sm16/sm16_cpu.sv": "343bb255b8736855bcfaba887b224c831c9948076a08cd31f1188b6aff0a2a18",
+    "rtl/architectures/sm16/sm16_system.sv": "a21ea45196a72557a612d9c58a998acb566ab0b89bb338482fab6084a2bb3ae8",
+    "tools/assembler/sm16asm.py": "ff6f9dce107104552954c83bd33292d015799664e470a16875d873be4bd0008e",
+    "verification/reference/sm16_model.py": "6355c5325453c92dc7ea2b38ebca3b822fe1b7515beef345e19bb3c0191cb980",
+    "verification/run_sm16_call.py": "6693fb42f9d46f630aa063c3a8c0f47ffbbd761f6b144fc6ad86680aefc6c8aa",
+    "verification/run_sm16_cpu.py": "18a720aab9a0a6f4f3f0cc613d48bb2880e6289d426255d5446bc7fdab699652",
+    "verification/tb/sm16_cpu_tb.sv": "d4585ce9bc12d893e0435d85c49dab640de3faa2b782551dd83d1d4ea89f3afc"
+  },
+  "profiles": [
+    {
+      "workload": "single",
+      "configuration": "stack",
+      "image_sha256": "caea44e713c1990c800a04e5392fe840381b3feca09c805c18d2a3ebe2558919",
+      "cycles": 40,
+      "bytes": 22,
+      "retired": 7,
+      "reads": 12,
+      "writes": 1,
+      "final_a_b_z_c": [
+        48879,
+        0,
+        0,
+        0
+      ],
+      "final_sp": 16384,
+      "accepted_stack_writes": [
+        [
+          16382,
+          10
+        ]
+      ]
+    },
+    {
+      "workload": "single",
+      "configuration": "call",
+      "image_sha256": "af5a592caa52c11e33c0ed4b2bea000b2ecbdd245189dbbb2f781a959455a74f",
+      "cycles": 24,
+      "bytes": 12,
+      "retired": 4,
+      "reads": 7,
+      "writes": 1,
+      "final_a_b_z_c": [
+        48879,
+        0,
+        0,
+        0
+      ],
+      "final_sp": 16384,
+      "accepted_stack_writes": [
+        [
+          16382,
+          4
+        ]
+      ]
+    },
+    {
+      "workload": "nested",
+      "configuration": "stack",
+      "image_sha256": "b84cdfc3e5e6cb5fa74eb71a1d7c7f5ee60d099e9fa93b8f0cde35ddc5b00c5f",
+      "cycles": 70,
+      "bytes": 38,
+      "retired": 12,
+      "reads": 21,
+      "writes": 2,
+      "final_a_b_z_c": [
+        48879,
+        0,
+        0,
+        0
+      ],
+      "final_sp": 16384,
+      "accepted_stack_writes": [
+        [
+          16382,
+          10
+        ],
+        [
+          16380,
+          26
+        ]
+      ]
+    },
+    {
+      "workload": "nested",
+      "configuration": "call",
+      "image_sha256": "dc9fa1d6f299b0aac66db4c2bf9f0e703db920a5b3ff747483ee1f6ae3e283f5",
+      "cycles": 38,
+      "bytes": 18,
+      "retired": 6,
+      "reads": 11,
+      "writes": 2,
+      "final_a_b_z_c": [
+        48879,
+        0,
+        0,
+        0
+      ],
+      "final_sp": 16384,
+      "accepted_stack_writes": [
+        [
+          16382,
+          4
+        ],
+        [
+          16380,
+          14
+        ]
+      ]
+    }
+  ],
+  "resources": {
+    "flow": "Yosys 0.72+30 (git sha1 dd2fec0f2, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1); synth_ice40 -top sm16_cpu",
+    "scope": "16-bit CPU top (external RAM excluded), mapped cells; no physical timing",
+    "stack_only": {
+      "lut4": 561,
+      "flip_flops": 291,
+      "carry_cells": 39
+    },
+    "stack_with_call": {
+      "lut4": 621,
+      "flip_flops": 292,
+      "carry_cells": 39
+    }
+  }
+}

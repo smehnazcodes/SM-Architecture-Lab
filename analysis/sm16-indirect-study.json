@@ -1,0 +1,118 @@
+{
+  "frozen_lock_sha256": "c90a8d38e804acafe3261b0583aea947ddd30b6ffb59106097351b0b590c31f8",
+  "candidate_changed_source_sha256": {
+    "rtl/architectures/sm16/sm16_cpu.sv": "fddb59f880273b3be1a6c8a79487292c2f37725c32f4796a48a8277d258c2f22",
+    "rtl/architectures/sm16/sm16_system.sv": "c2b20a1354ec3c69da620dcdd0177f43f47305b4963241b1df67cd9394d7524f",
+    "tools/assembler/sm16asm.py": "27b098a62bb9c7745d17423032177fcee32f144f28a694edbc2abdb61b7d7c19",
+    "verification/reference/sm16_model.py": "d2e985934f9c3eec25b61221285b457641abfce238e7e348ef7a2212090d7f41",
+    "verification/run_sm16_cpu.py": "57b1dcef057e60c0e0907c44017804acc0391de160386c13e98f756e29906fc0",
+    "verification/run_sm16_indirect.py": "98c10d8ae21634266f083aecf6325a310e045a5497f5d7694ac397402b275515",
+    "verification/run_sm16_shl.py": "559e009b200943239589816e2c135a193690a74dacfdc4684d03743cd37aa8b9",
+    "verification/sm16_experiment.py": "b28582ebed7257484086776a03db19e2a6dee086ab3cd3840d239213ea1e1ca9",
+    "verification/tb/sm16_cpu_tb.sv": "69138e09e81febaa72cd58566e409578b390b552188a536da738ae1626d9b248"
+  },
+  "profiles": [
+    {
+      "workload": "round_trip",
+      "configuration": "v1",
+      "image_sha256": "9748b245ebef3446f321aef2c6856bbafbb45c55799b9f90098474134b039f0e",
+      "cycles": 38,
+      "bytes": 22,
+      "retired": 6,
+      "reads": 12,
+      "writes": 1,
+      "final_a_b_z_c": [
+        48879,
+        16382,
+        0,
+        0
+      ],
+      "accepted_data_writes": [
+        [
+          16382,
+          48879
+        ]
+      ]
+    },
+    {
+      "workload": "round_trip",
+      "configuration": "indirect",
+      "image_sha256": "69ad5c1f31af31f414ba94d0a68737fdac050a420245db0d87ed351303e92934",
+      "cycles": 34,
+      "bytes": 18,
+      "retired": 6,
+      "reads": 10,
+      "writes": 1,
+      "final_a_b_z_c": [
+        48879,
+        16382,
+        0,
+        0
+      ],
+      "accepted_data_writes": [
+        [
+          16382,
+          48879
+        ]
+      ]
+    },
+    {
+      "workload": "reused_pointer",
+      "configuration": "v1",
+      "image_sha256": "1aae9465015de4a07d53913dab32923414335e7730570ab1b1bbba4c1ee40e3e",
+      "cycles": 56,
+      "bytes": 30,
+      "retired": 9,
+      "reads": 18,
+      "writes": 1,
+      "final_a_b_z_c": [
+        48879,
+        256,
+        0,
+        0
+      ],
+      "accepted_data_writes": [
+        [
+          256,
+          48879
+        ]
+      ]
+    },
+    {
+      "workload": "reused_pointer",
+      "configuration": "indirect",
+      "image_sha256": "e5a90e1a1bdd5dc64fdd3e234cef9f168e18dd9114a7475cde9c657af97215a4",
+      "cycles": 48,
+      "bytes": 22,
+      "retired": 9,
+      "reads": 14,
+      "writes": 1,
+      "final_a_b_z_c": [
+        48879,
+        256,
+        0,
+        0
+      ],
+      "accepted_data_writes": [
+        [
+          256,
+          48879
+        ]
+      ]
+    }
+  ],
+  "resources": {
+    "flow": "Yosys 0.72+30 (git sha1 dd2fec0f2, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1); synth_ice40 -top sm16_cpu",
+    "scope": "16-bit CPU top (external RAM excluded), mapped cells; no physical timing",
+    "frozen_v1": {
+      "lut4": 461,
+      "flip_flops": 255,
+      "carry_cells": 13
+    },
+    "indirect_only": {
+      "lut4": 480,
+      "flip_flops": 272,
+      "carry_cells": 13
+    }
+  }
+}

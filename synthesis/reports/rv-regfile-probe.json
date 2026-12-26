@@ -1,0 +1,45 @@
+{
+  "scope": "isolated 32-entry 2R1W register file; iCE40 mapped cells, not CPU timing",
+  "python": "3.13.15",
+  "yosys": "Yosys 0.72+30 (git sha1 dd2fec0f2, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1650-gea1f4fe28-dirty)",
+  "source_sha256": {
+    "synthesis/probes/rv_register_file.sv": "caab2de9b7be9f207f0d6a8933c94fc78679bd86ca403b71eb787e2d626a4aa5",
+    "synthesis/probes/rv_register_file_tb.sv": "0210c6c14852a4b613ee0ea482236786cd73f4af75bed1b18ddc87a859bacae0",
+    "synthesis/scripts/run_rv_regfile_probe.py": "4f168fd635c36be2c2522977a26487c48a73aecb537e58b5f964b4f32646fb14"
+  },
+  "results": [
+    {
+      "xlen": 32,
+      "registered_read": false,
+      "simulation": "pass",
+      "lut4": 1841,
+      "flip_flops": 992,
+      "block_ram_4k": 0
+    },
+    {
+      "xlen": 32,
+      "registered_read": true,
+      "simulation": "pass",
+      "lut4": 83,
+      "flip_flops": 74,
+      "block_ram_4k": 4
+    },
+    {
+      "xlen": 64,
+      "registered_read": false,
+      "simulation": "pass",
+      "lut4": 3886,
+      "flip_flops": 1984,
+      "block_ram_4k": 0
+    },
+    {
+      "xlen": 64,
+      "registered_read": true,
+      "simulation": "pass",
+      "lut4": 147,
+      "flip_flops": 138,
+      "block_ram_4k": 8
+    }
+  ]
+}

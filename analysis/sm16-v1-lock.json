@@ -1,0 +1,33 @@
+{
+  "baseline": "SM-16 v1",
+  "hash_format": "SHA-256 of UTF-8 source text with LF newlines",
+  "files": {
+    "benchmarks/sm16/addition.asm": "ba049bcf400a022237e2a8e7d0357373d8d644caf8f92df4e4f8058267540ac2",
+    "benchmarks/sm16/countdown.asm": "dea279478139749ac6a8e52a8886d646eccb4125f4faad3c3d048bbd73c0d15e",
+    "benchmarks/sm16/memory_round_trip.asm": "8b4ee31ccf130f9bc9b7805e877fe8b44d1ddb844a04893abf035e75684c6e99",
+    "docs/architecture/sm16-v1.md": "f23d34643cda06a4c368a506ea460bd9e2362fc48bdaa8a46808e68d0760127d",
+    "rtl/architectures/sm16/sm16_address_check.sv": "bca6f9dfdf17b1729a34521400c2ead7fc519849e90957a6f4714f3b32d30ca5",
+    "rtl/architectures/sm16/sm16_cpu.sv": "72a86c720322f5638808b43a6d7b56d4236ff9279f8f7a3f0cb32f259bfb58d5",
+    "rtl/architectures/sm16/sm16_ram.sv": "b40f8d79653e41c764721dc3a5c3b840b2f8679dc3de679f38d2307f1ded0e43",
+    "rtl/architectures/sm16/sm16_system.sv": "7ae143cb7b920447d38e33371cca9df224e683d15cc9cfe3afe50591bd12102c",
+    "rtl/common/cells/and_gate.sv": "ea851a965fdb4e9958d6d8695aebdb3ca5b0f69a69b51d7a83466b5fc336b013",
+    "rtl/common/cells/d_flip_flop.sv": "dd4343e061c21e0f96adcf868f44e2a4bb8737c521eabc013ab0d1ab5ac03681",
+    "rtl/common/cells/full_adder.sv": "1cda03ab0b0c57b9c0186f4a0050f53532f9883c505f64d4743ab256e36d89c3",
+    "rtl/common/cells/half_adder.sv": "f0236048548d1cd4ab056cf0a8185995e24fd9abd4f9d88ec40365f63f2699e4",
+    "rtl/common/cells/mux2.sv": "030b903e6cef8a6ab8fb9b3416438881b1b69d637fc322db8f79a6977316d287",
+    "rtl/common/cells/nand_gate.sv": "800057167a0ddb3f256bc93d17f0b558ce35d1c421499d8e6bcad233216ae3ef",
+    "rtl/common/cells/not_gate.sv": "6921ff1b20bdbfd5388ac3d3e6096054b55ea0d4a35dc5b4b31b08e34624ae89",
+    "rtl/common/cells/or_gate.sv": "7e094fc01f4d4b4377b5630656723a2cc3cb5e94f9efd08bf57540789c19d096",
+    "rtl/common/cells/xor_gate.sv": "449fd49a9cc4cffd108e28fea41d4994b7a2784adf5610202693d842ec7a219a",
+    "rtl/common/sm_add_sub.sv": "6b743e5e64c704315f41830f6ecf04d88f285e76717bc06e6310322edc546eb5",
+    "rtl/common/sm_alu.sv": "fb6ef53741d60786b6d0eddb276f349be15319b4ceed5aba47b9526c8aaff781",
+    "rtl/common/sm_mux.sv": "26285f41973a62050209abe43862e1f5da3e7279dfecabbe5e3685f7bd3f994e",
+    "rtl/common/sm_register.sv": "e158ea86d8f9834905b7f0d592813efcc5638cb780d5d5ce17e4c48b2a5eacfe",
+    "rtl/common/sm_ripple_adder.sv": "dd0a66421fec369a211f3fc518a8d2f174dcfd847b70ffc121df2fe501a6c902",
+    "tools/assembler/sm16asm.py": "9749e9bfa6732322af73a2235641f23c80b79ba629fcb4ba6e72a2fb8276515b",
+    "verification/reference/sm16_model.py": "d2c48b06ad08b7c237a8171e58c0bd062c651021b4a35e61e5a2e8ce66cd9db0",
+    "verification/run_sm16_cpu.py": "c0e34fe82b049817a150328de0b7b7ee37f6b290ab0a71ca50e6a3e7d305f64f",
+    "verification/run_sm16_profile.py": "24a58776ca424476b4e91efec0ad723b2487c28c4eac1f32efacc116f03b58fc",
+    "verification/tb/sm16_cpu_tb.sv": "336cb9a3593adbd4a99c201c79230f021d6056898dc236436050ae489e9f4a6c"
+  }
+}

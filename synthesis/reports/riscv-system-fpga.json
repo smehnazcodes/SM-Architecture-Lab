@@ -1,0 +1,80 @@
+{
+  "target": "iCE40 HX8K CT256; no board I/O constraints",
+  "ram_bytes": 8192,
+  "constraint_mhz": 25,
+  "seeds": [
+    7,
+    19,
+    43
+  ],
+  "yosys": "Yosys 0.72+30 (git sha1 dd2fec0f2, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-207-gb6726e72)",
+  "program_sha256": "5858cf3cbf163a5c50582ebd65410586a4033e6c68773a9f9dbbd506421603e8",
+  "source_sha256": {
+    "rtl/architectures/riscv/rv_integer_core.sv": "50b979fc16fc4794c4b24b81219f205704d2c6a2b391eaf09dc13b616fd11458",
+    "rtl/architectures/riscv/rv_integer_execute.sv": "732bc27b1790c3aa85f879871aafb5d6d6226986d4adf37bcb2ed8efab692b1d",
+    "rtl/architectures/riscv/rv_integer_ram.sv": "422b6374f2eac0d07668238e174c2cfe7d857b565c40eab20f10a36349682924",
+    "rtl/architectures/sm32/rv32i_core.sv": "dd6c9d77647ab5ecda009555e30d1f6769be420df291340c48c219ecb115d810",
+    "rtl/architectures/sm32/rv32i_execute.sv": "4212a26c5686dfa9f6478d4e085fdcf4e052d27d91c5c4f9326145772757bfe5",
+    "rtl/architectures/sm32/rv32i_ram.sv": "61cb1b5f5786c0ae1248ea2e77f99acb444dbf0b711a72eb16bff734b913f068",
+    "rtl/architectures/sm32/sm32_system.sv": "149b8c92e1f4d36446b4990f339d1e67e663c1e73c4e1fa190cd02003e7be2b4",
+    "rtl/architectures/sm64/sm64_system.sv": "a295edf3d1767ef6f7443a4bf6b4c70c6137ae0176edf70f47fdb4ee6a57b9a7",
+    "synthesis/probes/rv_register_file.sv": "caab2de9b7be9f207f0d6a8933c94fc78679bd86ca403b71eb787e2d626a4aa5",
+    "synthesis/probes/rv_system_probe.sv": "37b5ad999a2ea5ae85615568e707ca93b3ed12951d7205c92f98a5439557e260",
+    "synthesis/scripts/run_riscv_fpga.py": "f6be06b6a6b703d770892f1745119c3083f5b85aa44eb98f8682b800e77ef06b"
+  },
+  "widths": [
+    {
+      "xlen": 32,
+      "lut4": 2329,
+      "flip_flops": 385,
+      "block_ram_4k": 20,
+      "routes": [
+        {
+          "seed": 7,
+          "fmax_mhz": 33.58634948730469,
+          "logic_cells": 2650,
+          "block_ram_4k": 20
+        },
+        {
+          "seed": 19,
+          "fmax_mhz": 32.29765701293945,
+          "logic_cells": 2650,
+          "block_ram_4k": 20
+        },
+        {
+          "seed": 43,
+          "fmax_mhz": 34.82257843017578,
+          "logic_cells": 2650,
+          "block_ram_4k": 20
+        }
+      ]
+    },
+    {
+      "xlen": 64,
+      "lut4": 4796,
+      "flip_flops": 677,
+      "block_ram_4k": 24,
+      "routes": [
+        {
+          "seed": 7,
+          "fmax_mhz": 25.047590255737305,
+          "logic_cells": 5407,
+          "block_ram_4k": 24
+        },
+        {
+          "seed": 19,
+          "fmax_mhz": 25.838459014892578,
+          "logic_cells": 5407,
+          "block_ram_4k": 24
+        },
+        {
+          "seed": 43,
+          "fmax_mhz": 25.276142120361328,
+          "logic_cells": 5407,
+          "block_ram_4k": 24
+        }
+      ]
+    }
+  ]
+}
