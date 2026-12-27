@@ -1,4 +1,21 @@
-# Processor trace explorer
+# Processor demos
+
+## Compare the processors
+
+After cloning, open [compare.html](compare.html) to compare the architecture, estimate of maximum clock frequency (Fmax), LUT4s, and flip-flops. It runs offline. The two measurement sets below are separate; they do not share the same hardware boundary.
+
+| Experiment | Metric | 16-bit | 32-bit | 64-bit |
+| --- | --- | ---: | ---: | ---: |
+| Same registered ALU at each width | Median Fmax | 78.97 MHz | 43.33 MHz | 23.17 MHz |
+| Same registered ALU at each width | Mapped LUT4s | 123 | 265 | 533 |
+| Same registered ALU at each width | Mapped flip-flops | 53 | 101 | 197 |
+| Integrated CPU + 8 KiB RAM probe | Median Fmax | Not measured | 33.59 MHz | 25.28 MHz |
+| Integrated CPU + 8 KiB RAM probe | Mapped LUT4s | Not measured | 2,329 | 4,796 |
+| Integrated CPU + 8 KiB RAM probe | Mapped flip-flops | Not measured | 385 | 677 |
+
+The [width-only experiment](../analysis/m4-results.md) changes the ALU width, not the controller or RAM. The [integrated experiment](../analysis/riscv-implementation-results.md) compares two RISC-V designs; SM-16 has no matching probe. Fmax measures estimated clock frequency, not how fast a particular program runs.
+
+## Explore instruction traces
 
 After cloning the repository, open `demo/index.html` in a browser. It works offline with no install or server. GitHub's file viewer does not run the explorer; the main README has a walkthrough you can read directly on GitHub.
 

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare processors · SM-Architecture-Lab</title>
+  <style>
+    :root { color-scheme: dark; --ink: #edf4f0; --muted: #acd1c1; --line: #38564e; --panel: #172925; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101c1b; color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 65rem; padding: clamp(1.25rem, 5vw, 4rem); margin: auto; }
+    a { color: #92ecc6; text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid #92ecc6; outline-offset: 3px; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.05; margin: .45em 0; }
+    h2 { font-size: 1.4rem; margin: 0 0 .8rem; }
+    section { margin-top: 2rem; }
+    .panel { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line);
+      border-radius: 1rem; background: var(--panel); }
+    .controls { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .controls div { flex: 1 1 15rem; min-width: 0; }
+    label { display: block; font-weight: 650; margin-bottom: .25rem; }
+    select { width: 100%; font: inherit; padding: .55rem; border: 1px solid var(--line);
+      border-radius: .45rem; background: #233a35; color: var(--ink); }
+    #bars { list-style: none; padding: 0; display: grid; gap: .85rem; }
+    .bar-label { display: flex; justify-content: space-between; gap: .85rem; font-variant-numeric: tabular-nums; }
+    .track { display: block; height: .65rem; background: #263d36; border-radius: 1rem; margin-top: .25rem; }
+    .fill { display: block; height: 100%; border-radius: inherit; background: #92ecc6; }
+    .unavailable { color: var(--muted); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 35rem; }
+    caption { text-align: left; color: var(--muted); margin-bottom: .55rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: .6rem; text-align: left; vertical-align: top; }
+    th:first-child, td:first-child { padding-left: 0; }
+    th[scope="col"] { color: #92ecc6; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Lab demo"><a href="../README.md">SM-Architecture-Lab</a><a href="index.html">Trace explorer</a></nav>
+    <h1>Compare SM-16, SM-32, and SM-64</h1>
+    <p>See what changes between processor designs, then separate the cost of a wider datapath from the cost of a different architecture.</p>
+
+    <section class="panel" aria-labelledby="measurements">
+      <h2 id="measurements">Hardware measurements</h2>
+      <div class="controls">
+        <div>
+          <label for="study">Experiment</label>
+          <select id="study">
+            <option value="width">Width only · same ALU design</option>
+            <option value="systems">Integrated CPU + RAM · RISC-V probes</option>
+          </select>
+        </div>
+        <div>
+          <label for="metric">Metric</label>
+          <select id="metric">
+            <option value="fmax">Maximum clock frequency (Fmax)</option>
+            <option value="lut">Logic lookup tables (LUT4s)</option>
+            <option value="ff">Flip-flops (FFs)</option>
+          </select>
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <ul id="bars" role="list"></ul>
+        <p id="context"></p>
+        <p id="metric-note"></p>
+      </div>
+      <a id="source" href="../analysis/m4-results.md">Read the experiment report</a>
+      <noscript><p>Enable JavaScript to change metrics, or read the experiment report.</p></noscript>
+    </section>
+
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">Architecture at a glance</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Architecture comparison table">
+        <table>
+          <caption>SM-16 v1 and the default RISC-V simulation systems</caption>
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">SM-16 v1</th><th scope="col">SM-32</th><th scope="col">SM-64</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Instruction set</th><td>Custom accumulator ISA</td><td>RV32I lab core</td><td>RV64I lab core</td></tr>
+            <tr><th scope="row">Datapath / byte address</th><td>16 / 16 bits</td><td>32 / 32 bits</td><td>64 / 64 bits</td></tr>
+            <tr><th scope="row">Integer registers</th><td>A, B; zero and carry flags</td><td>x0–x31; x0 is fixed at zero</td><td>x0–x31; x0 is fixed at zero</td></tr>
+            <tr><th scope="row">Instruction encoding</th><td>16-bit header, optional 16-bit extension</td><td>32 bits</td><td>32 bits</td></tr>
+            <tr><th scope="row">Installed RAM</th><td>16 KiB</td><td>16 KiB</td><td>16 KiB</td></tr>
+            <tr><th scope="row">Data memory access</th><td>Aligned 16-bit words only</td><td>8-, 16-, 32-bit transfers</td><td>8-, 16-, 32-, 64-bit transfers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    const experiments = {
+      width: {
+        report: "../analysis/m4-results.md",
+        labels: ["16-bit ALU", "32-bit ALU", "64-bit ALU"],
+        fmax: [78.97, 43.33, 23.17],
+        lut: [123, 265, 533],
+        ff: [53, 101, 197],
+        context: "Only the datapath width changes. These measurements cover the same registered ALU design, not the three complete processors.",
+      },
+      systems: {
+        report: "../analysis/riscv-implementation-results.md",
+        labels: ["SM-16", "SM-32", "SM-64"],
+        fmax: [null, 33.59, 25.28],
+        lut: [null, 2329, 4796],
+        ff: [null, 385, 677],
+        context: "These RISC-V FPGA probes include 8 KiB of RAM. SM-16 was not measured with a matching probe. Bus organization and ISA behavior differ, so this isn’t a width-only comparison.",
+      },
+    };
+    const metricNotes = {
+      fmax: "Higher means a shorter estimated clock period, not necessarily a faster program. These are median internal estimates from three routes on iCE40 HX8K, not physical board measurements.",
+      lut: "A LUT4 implements logic with up to four inputs. Counts are mapped FPGA resources, not transistor counts.",
+      ff: "A flip-flop stores one bit of state. These mapped counts are separate from block RAM.",
+    };
+    const study = document.getElementById("study");
+    const metric = document.getElementById("metric");
+    const bars = document.getElementById("bars");
+    const integer = new Intl.NumberFormat("en-US");
+
+    function render() {
+      const experiment = experiments[study.value];
+      const values = experiment[metric.value];
+      const max = Math.max(...values.filter((value) => value !== null));
+      const isFrequency = metric.value === "fmax";
+
+      const rows = experiment.labels.map((label, index) => {
+        const value = values[index];
+        const row = document.createElement("li");
+        const summary = document.createElement("div");
+        summary.className = "bar-label";
+        const name = document.createElement("strong");
+        name.textContent = label;
+        const result = document.createElement("span");
+        summary.append(name, result);
+        row.append(summary);
+
+        if (value === null) {
+          result.className = "unavailable";
+          result.textContent = "Not measured";
+          return row;
+        }
+
+        result.textContent = isFrequency ? value.toFixed(2) + " MHz" : integer.format(value);
+        const track = document.createElement("span");
+        track.className = "track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "fill";
+        fill.style.width = (value / max * 100) + "%";
+        track.append(fill);
+        row.append(track);
+        return row;
+      });
+
+      bars.replaceChildren(...rows);
+      document.getElementById("context").textContent = experiment.context;
+      document.getElementById("metric-note").textContent = metricNotes[metric.value];
+      document.getElementById("source").href = experiment.report;
+    }
+
+    study.addEventListener("change", render);
+    metric.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

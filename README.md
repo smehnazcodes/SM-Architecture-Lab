@@ -13,6 +13,8 @@ SM-16's opt-in experiments add [shift](docs/architecture/sm16-shl.md), [compare]
 
 ## Interactive demo
 
+Open the [processor comparison](demo/compare.html) after cloning to compare SM-16, SM-32, and SM-64. Switch between the controlled ALU width study and the integrated RISC-V FPGA probes to explore clock estimates and resource counts without mixing the two experiments. The [demo guide](demo/README.md#compare-the-processors) includes the numbers for GitHub readers.
+
 Clone the repository and open [the trace explorer](demo/index.html) in your browser. No install or web server is needed. Step through SM-16 subroutine calls, SM-32 arithmetic, or SM-64 loads and byte stores using traces captured from the RTL simulations. See the [demo guide](demo/README.md) for what to look for and how to regenerate the traces.
 
 **SM-32 walkthrough: 7 + 5**
