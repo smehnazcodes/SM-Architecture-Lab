@@ -2,6 +2,8 @@
 
 Four processor designs, one SystemVerilog lab. The project starts with a pinned 8-bit teaching computer, builds a 16-bit accumulator CPU, then explores 32- and 64-bit RISC-V cores. Each design is paired with reproducible verification, and the experiments distinguish **datapath-width scaling** from **architectural feature changes**.
 
+**[Open the live processor comparison](https://smehnazcodes.github.io/SM-Architecture-Demo/)** — compare SM-16, SM-32, and SM-64 in your browser without cloning the project.
+
 | Design | Architecture | Evidence |
 | --- | --- | --- |
 | **SM-8** | Original 8-bit accumulator computer, preserved in its own repository | [Pinned source and reproduction](docs/architecture/sm8-baseline.md) |
