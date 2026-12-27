@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Processor trace explorer · SM-Architecture-Lab</title>
+  <style>
+    :root { color-scheme: dark; --ink: #edf4f0; --muted: #acd1c1; --line: #38564e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101c1b; color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 54rem; padding: clamp(1.25rem, 5vw, 4rem); margin: auto; }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.05; margin: .45em 0; }
+    a, .accent { color: #92ecc6; }
+    header { margin-bottom: 2rem; }
+    label { display: block; font-weight: 650; margin-bottom: .35rem; }
+    select, button { font: inherit; padding: .55rem .8rem; border: 1px solid var(--line);
+      border-radius: .45rem; background: #233a35; color: var(--ink); }
+    select { width: 100%; max-width: 25rem; }
+    button:not(:disabled) { cursor: pointer; }
+    button:disabled { opacity: .48; }
+    :focus-visible { outline: 2px solid #92ecc6; outline-offset: 3px; }
+    #play { background: #a5eacb; color: #142b22; }
+    article { padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line);
+      border-radius: 1rem; background: #172925; margin: 1.25rem 0; }
+    #progress { color: var(--muted); margin: 0 0 .45rem; }
+    h2 { font: 650 clamp(1.25rem, 5vw, 2rem)/1.2 ui-monospace, monospace; margin: 0 0 1rem; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+    #effect { border-top: 1px solid var(--line); padding-top: .8rem; margin-bottom: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../README.md">SM-Architecture-Lab</a>
+      <h1>Processor trace explorer</h1>
+      <p>Step through recorded SystemVerilog simulations. Each step is an instruction retirement or a terminal trap, not a clock cycle.</p>
+    </header>
+    <label for="scenario">Scenario</label>
+    <select id="scenario"></select>
+    <p id="description"></p>
+    <article aria-live="polite" aria-atomic="true">
+      <p id="progress"></p>
+      <h2 id="instruction"></h2>
+      <dl>
+        <div><dt>Current PC</dt><dd id="pc"></dd></div>
+        <div><dt>Instruction word(s)</dt><dd id="encoding"></dd></div>
+        <div><dt>Next PC</dt><dd id="next-pc"></dd></div>
+      </dl>
+      <p id="effect" class="accent"></p>
+    </article>
+    <div class="controls">
+      <button type="button" id="previous">Previous</button>
+      <button type="button" id="play">Play</button>
+      <button type="button" id="next">Next</button>
+      <button type="button" id="restart">Restart</button>
+    </div>
+    <noscript><p>Enable JavaScript or read the walkthrough in the repository README.</p></noscript>
+  </main>
+  <script src="traces.js"></script>
+  <script>
+    const traces = window.DEMO_TRACES;
+    const byId = (id) => document.getElementById(id);
+    const scenario = byId("scenario");
+    const play = byId("play");
+    const previous = byId("previous");
+    const next = byId("next");
+    let index = 0;
+    let timer = null;
+
+    for (const [id, trace] of traces.entries()) {
+      scenario.add(new Option(trace.name, id));
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      play.textContent = "Play";
+    }
+
+    function render() {
+      const { description, steps } = traces[scenario.value];
+      const step = steps[index];
+      byId("description").textContent = description;
+      byId("progress").textContent = `Step ${index + 1} of ${steps.length}`;
+      byId("instruction").textContent = step.instruction;
+      byId("pc").textContent = step.pc;
+      byId("encoding").textContent = step.encoding;
+      byId("next-pc").textContent = step.next;
+      byId("effect").textContent = step.effect || "No register or memory write";
+      const atEnd = index === steps.length - 1;
+      previous.disabled = index === 0;
+      next.disabled = atEnd;
+      if (atEnd) stop();
+    }
+
+    function restart() {
+      stop();
+      index = 0;
+      render();
+    }
+
+    function move(offset) {
+      stop();
+      index += offset;
+      render();
+    }
+
+    scenario.addEventListener("change", restart);
+    byId("restart").addEventListener("click", restart);
+    previous.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    play.addEventListener("click", () => {
+      if (timer !== null) {
+        stop();
+        return;
+      }
+      if (next.disabled) restart();
+      play.textContent = "Pause";
+      timer = setInterval(() => {
+        index += 1;
+        render();
+      }, 1400);
+    });
+    render();
+  </script>
+</body>
+</html>

@@ -11,6 +11,19 @@ Four processor designs, one SystemVerilog lab. The project starts with a pinned 
 
 SM-16's opt-in experiments add [shift](docs/architecture/sm16-shl.md), [compare](docs/architecture/sm16-cmp.md), [register moves](docs/architecture/sm16-mov.md), [indirect addressing](docs/architecture/sm16-indirect.md), a [bounded stack](docs/architecture/sm16-stack.md), and [CALL/RET](docs/architecture/sm16-call.md). The default v1 instruction set is unchanged.
 
+## Interactive demo
+
+Clone the repository and open [the trace explorer](demo/index.html) in your browser. No install or web server is needed. Step through SM-16 subroutine calls, SM-32 arithmetic, or SM-64 loads and byte stores using traces captured from the RTL simulations. See the [demo guide](demo/README.md) for what to look for and how to regenerate the traces.
+
+**SM-32 walkthrough: 7 + 5**
+
+| PC (hex) | Instruction | Observed effect |
+| --- | --- | --- |
+| `0x00` | `ADDI a0, x0, 7` | `a0 = 7` |
+| `0x04` | `ADDI a1, x0, 5` | `a1 = 5` |
+| `0x08` | `ADD a0, a0, a1` | `a0 = 12 (0x0000000C)` |
+| `0x0C` | `EBREAK` | Breakpoint ends the trace |
+
 ## Quick start
 
 Use Python 3.10+ and Icarus Verilog (`iverilog` and `vvp`) on your PATH. Run these commands from the repository root. On Windows, see the [OSS CAD Suite helper-path notes](verification/m1-results.md) if Icarus cannot locate its helper binaries.
